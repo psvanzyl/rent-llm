@@ -32,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               document.head.appendChild(s);
             })();
           ` }} />
-        <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/80 backdrop-blur-xl">
+        <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-xl">
           <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-6">
             <a href="/" className="flex items-center gap-3 group">
               <img src="/broom-icon.png" alt="" className="h-8 w-8 rounded-lg" />
