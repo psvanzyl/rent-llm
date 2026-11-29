@@ -97,8 +97,8 @@ export default function Home() {
             <h2 className="font-display text-2xl font-semibold">Drop-in replacement</h2>
             <p className="mt-3 text-zinc-400 leading-relaxed">
               Point any OpenAI SDK at Broomy. Change two lines — base URL and API key —
-              and your existing code works unchanged. Streaming, function calling,
-              and vision input all supported.
+              and your existing code works unchanged. Streaming and function calling
+              all supported.
             </p>
             <ul className="mt-6 space-y-3 text-sm text-zinc-300">
               <li className="flex items-start gap-3">
