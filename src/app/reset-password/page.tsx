@@ -44,10 +44,10 @@ function ResetCard() {
     }
   }
 
-  const input = "w-full rounded border border-gray-700 bg-gray-900 px-3 py-2 text-white";
+  const input = "w-full rounded border border-slate-300 bg-white px-3 py-2 text-slate-800 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none";
 
   if (!token) {
-    return <p className="text-sm text-gray-400">This link is incomplete. Request a new reset link from the sign-in page.</p>;
+    return <p className="text-sm text-slate-600">This link is incomplete. Request a new reset link from the sign-in page.</p>;
   }
 
   return (
@@ -56,9 +56,9 @@ function ResetCard() {
         placeholder="New password (at least 8 characters)" onChange={(e) => setPw(e.target.value)} className={input} />
       <input type="password" value={pw2} minLength={8} required autoComplete="new-password"
         placeholder="Confirm password" onChange={(e) => setPw2(e.target.value)} className={input} />
-      {error && <p className="text-sm text-red-400">{error}</p>}
+      {error && <p className="text-sm text-red-600">{error}</p>}
       <button type="submit" disabled={busy}
-        className="w-full rounded bg-blue-600 px-3 py-2 font-semibold text-white disabled:opacity-50">
+        className="w-full rounded bg-amber-500 px-3 py-2 font-semibold text-black disabled:opacity-50">
         {busy ? "Saving…" : "Save password"}
       </button>
     </form>
@@ -69,7 +69,7 @@ export default function ResetPasswordPage() {
   return (
     <div className="mx-auto max-w-md px-4 py-20 text-center">
       <h1 className="text-3xl font-bold">New password</h1>
-      <p className="mt-2 text-gray-400">Choose a new password. You&apos;ll be signed in straight after.</p>
+      <p className="mt-2 text-slate-600">Choose a new password. You&apos;ll be signed in straight after.</p>
       <div className="mt-8">
         <Suspense fallback={null}>
           <ResetCard />

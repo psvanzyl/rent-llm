@@ -72,7 +72,7 @@ const eur = (cents: number) =>
   (cents / 100).toLocaleString("en-IE", { style: "currency", currency: "EUR" });
 
 const inputCls =
-  "w-full rounded-md border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-gray-100 placeholder-gray-500 focus:border-amber-500 focus:outline-none";
+  "w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 placeholder-slate-400 focus:border-amber-500 focus:outline-none";
 
 export default function AccountPage() {
   const router = useRouter();
@@ -136,13 +136,13 @@ export default function AccountPage() {
   ];
 
   if (loading) {
-    return <div className="mx-auto max-w-6xl px-6 py-20 text-gray-400">Loading…</div>;
+    return <div className="mx-auto max-w-6xl px-6 py-20 text-slate-600">Loading…</div>;
   }
   if (!me) return null;
 
   const field = (key: keyof AccountInfo, label: string, placeholder: string) => (
     <label className="block">
-      <span className="mb-1 block text-xs font-medium text-gray-400">{label}</span>
+      <span className="mb-1 block text-xs font-medium text-slate-600">{label}</span>
       <input
         className={inputCls}
         value={info[key] || ""}
@@ -155,7 +155,7 @@ export default function AccountPage() {
   return (
     <div className="mx-auto max-w-6xl px-6 py-10">
       <h1 className="text-2xl font-bold">Account</h1>
-      <p className="mt-1 text-sm text-gray-400">{me.user.email}</p>
+      <p className="mt-1 text-sm text-slate-600">{me.user.email}</p>
 
       <div className="mt-8 flex flex-col gap-6 md:flex-row">
         {/* sidebar — 2-column grid on mobile so nothing gets cut */}
@@ -166,8 +166,8 @@ export default function AccountPage() {
               onClick={() => setSection(n.id)}
               className={`flex items-center gap-2 rounded-md px-3 py-2 text-left text-sm transition ${
                 section === n.id
-                  ? "bg-amber-500/15 font-medium text-amber-300"
-                  : "text-gray-400 hover:bg-white/5 hover:text-white"
+                  ? "bg-amber-100 font-medium text-amber-600"
+                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-800"
               }`}
             >
               <n.icon className="h-4 w-4 shrink-0" />
@@ -180,57 +180,57 @@ export default function AccountPage() {
           {section === "overview" && (
             <div className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-lg border border-gray-800 bg-gray-900/50 p-4">
-                  <p className="text-xs uppercase text-gray-500">Status</p>
+                <div className="rounded-lg border border-slate-200 bg-white p-4">
+                  <p className="text-xs uppercase text-slate-500">Status</p>
                   <p className="mt-1 text-lg font-semibold">
                     {me.plan.active ? (
-                      <span className="text-green-400">Active — {me.plan.tier}</span>
+                      <span className="text-green-600">Active — {me.plan.tier}</span>
                     ) : (
-                      <span className="text-gray-300">No active subscription</span>
+                      <span className="text-slate-700">No active subscription</span>
                     )}
                   </p>
                   {me.plan.until && (
-                    <p className="mt-1 text-sm text-gray-400">
+                    <p className="mt-1 text-sm text-slate-600">
                       Access until {new Date(me.plan.until).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
                     </p>
                   )}
                 </div>
-                <div className="rounded-lg border border-gray-800 bg-gray-900/50 p-4">
-                  <p className="text-xs uppercase text-gray-500">Total paid</p>
-                  <p className="mt-1 text-lg font-semibold text-amber-300">{eur(totalCents)}</p>
-                  <p className="mt-1 text-sm text-gray-400">
+                <div className="rounded-lg border border-slate-200 bg-white p-4">
+                  <p className="text-xs uppercase text-slate-500">Total paid</p>
+                  <p className="mt-1 text-lg font-semibold text-amber-600">{eur(totalCents)}</p>
+                  <p className="mt-1 text-sm text-slate-600">
                     {invoices.length} invoice{invoices.length === 1 ? "" : "s"}
                   </p>
                 </div>
-                <div className="rounded-lg border border-gray-800 bg-gray-900/50 p-4">
-                  <p className="text-xs uppercase text-gray-500">Member since</p>
+                <div className="rounded-lg border border-slate-200 bg-white p-4">
+                  <p className="text-xs uppercase text-slate-500">Member since</p>
                   <p className="mt-1 text-lg font-semibold">
                     {new Date(me.user.createdAt).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
                   </p>
                 </div>
-                <div className="rounded-lg border border-gray-800 bg-gray-900/50 p-4">
-                  <p className="text-xs uppercase text-gray-500">Billing address</p>
+                <div className="rounded-lg border border-slate-200 bg-white p-4">
+                  <p className="text-xs uppercase text-slate-500">Billing address</p>
                   {me.accountInfo && (me.accountInfo.street || me.accountInfo.company) ? (
-                    <p className="mt-1 text-sm text-gray-300">
+                    <p className="mt-1 text-sm text-slate-700">
                       {[me.accountInfo.company, me.accountInfo.street, me.accountInfo.zip && `${me.accountInfo.zip} ${me.accountInfo.city || ""}`.trim(), me.accountInfo.country].filter(Boolean).join(" · ")}
                     </p>
                   ) : (
-                    <button onClick={() => setSection("details")} className="mt-1 text-sm text-amber-400 hover:underline">
+                    <button onClick={() => setSection("details")} className="mt-1 text-sm text-amber-600 hover:underline">
                       Add your address →
                     </button>
                   )}
                 </div>
               </div>
-              <p className="text-xs text-gray-500">
-                Manage API keys and your plan on the <a href="/dashboard" className="text-amber-400 hover:underline">dashboard</a>.
+              <p className="text-xs text-slate-500">
+                Manage API keys and your plan on the <a href="/dashboard" className="text-amber-600 hover:underline">dashboard</a>.
               </p>
             </div>
           )}
 
           {section === "details" && (
-            <div className="rounded-lg border border-gray-800 bg-gray-900/50 p-5">
+            <div className="rounded-lg border border-slate-200 bg-white p-5">
               <h2 className="text-lg font-semibold">Account details</h2>
-              <p className="mt-1 text-sm text-gray-400">
+              <p className="mt-1 text-sm text-slate-600">
                 Your billing address. We use it on your invoices.
               </p>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -240,7 +240,7 @@ export default function AccountPage() {
                 {field("zip", "Postal code", "1234 AB")}
                 {field("city", "City", "City")}
                 <label className="block">
-                  <span className="mb-1 block text-xs font-medium text-gray-400">Country</span>
+                  <span className="mb-1 block text-xs font-medium text-slate-600">Country</span>
                   <select
                     className={inputCls}
                     value={info.country || ""}
@@ -261,23 +261,23 @@ export default function AccountPage() {
                 >
                   {saving ? "Saving…" : "Save account details"}
                 </button>
-                {savedMsg && <span className="text-sm text-green-400">{savedMsg}</span>}
-                {saveErr && <span className="text-sm text-red-400">{saveErr}</span>}
+                {savedMsg && <span className="text-sm text-green-600">{savedMsg}</span>}
+                {saveErr && <span className="text-sm text-red-600">{saveErr}</span>}
               </div>
             </div>
           )}
 
           {section === "invoices" && (
-            <div className="rounded-lg border border-gray-800 bg-gray-900/50 p-5">
+            <div className="rounded-lg border border-slate-200 bg-white p-5">
               <h2 className="text-lg font-semibold">Received invoices</h2>
               {invoices.length === 0 ? (
-                <p className="mt-3 text-sm text-gray-400">
+                <p className="mt-3 text-sm text-slate-600">
                   No payments yet. Invoices appear here after each successful payment.
                 </p>
               ) : (
-                <div className="mt-4 overflow-x-auto rounded-lg border border-gray-800">
+                <div className="mt-4 overflow-x-auto rounded-lg border border-slate-200">
                   <table className="w-full text-sm">
-                    <thead className="bg-white/5 text-left text-xs uppercase text-gray-400">
+                    <thead className="bg-slate-100 text-left text-xs uppercase text-slate-600">
                       <tr>
                         <th className="px-3 py-2 whitespace-nowrap">Invoice</th>
                         <th className="px-3 py-2 whitespace-nowrap">Date</th>
@@ -286,33 +286,33 @@ export default function AccountPage() {
                         <th className="px-3 py-2 text-right">Amount</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/5">
+                    <tbody className="divide-y divide-slate-100">
                       {invoices.map((inv) => (
                         <tr key={inv.id}>
-                          <td className="px-3 py-2 font-mono text-xs text-gray-300">{inv.number}</td>
-                          <td className="px-3 py-2 whitespace-nowrap tabular-nums text-gray-400">
+                          <td className="px-3 py-2 font-mono text-xs text-slate-700">{inv.number}</td>
+                          <td className="px-3 py-2 whitespace-nowrap tabular-nums text-slate-600">
                             {new Date(inv.at).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
                           </td>
-                          <td className="px-3 py-2.5 pr-6 text-gray-200">
+                          <td className="px-3 py-2.5 pr-6 text-slate-800">
                             {inv.description || `Broomy — ${inv.plan}`}
-                            <div className="font-mono text-[0.65rem] leading-tight text-gray-400">{inv.id}</div>
+                            <div className="font-mono text-[0.65rem] leading-tight text-slate-600">{inv.id}</div>
                           </td>
-                          <td className="px-3 py-2 whitespace-nowrap text-gray-300 capitalize">{inv.method}</td>
-                          <td className="px-3 py-2 text-right tabular-nums font-mono text-gray-100">{eur(inv.amountCents)}</td>
+                          <td className="px-3 py-2 whitespace-nowrap text-slate-700 capitalize">{inv.method}</td>
+                          <td className="px-3 py-2 text-right tabular-nums font-mono text-slate-800">{eur(inv.amountCents)}</td>
                         </tr>
                       ))}
                     </tbody>
                     <tfoot>
-                      <tr className="border-t border-gray-700">
-                        <td colSpan={4} className="px-3 py-2 text-right text-xs uppercase text-gray-400">Total</td>
-                        <td className="px-3 py-2 text-right tabular-nums font-mono font-semibold text-amber-300">{eur(totalCents)}</td>
+                      <tr className="border-t border-slate-200">
+                        <td colSpan={4} className="px-3 py-2 text-right text-xs uppercase text-slate-600">Total</td>
+                        <td className="px-3 py-2 text-right tabular-nums font-mono font-semibold text-amber-600">{eur(totalCents)}</td>
                       </tr>
                     </tfoot>
                   </table>
                 </div>
               )}
-              <p className="mt-4 text-xs text-gray-500">
-                Need a plan? Subscribe or extend on the <a href="/dashboard" className="text-amber-400 hover:underline">dashboard</a>.
+              <p className="mt-4 text-xs text-slate-500">
+                Need a plan? Subscribe or extend on the <a href="/dashboard" className="text-amber-600 hover:underline">dashboard</a>.
               </p>
             </div>
           )}

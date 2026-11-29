@@ -107,18 +107,18 @@ export default function LoginPage() {
     }
   }
 
-  const input = "w-full rounded border border-gray-700 bg-gray-900 px-3 py-2 text-white";
-  const primary = "w-full rounded bg-blue-600 px-3 py-2 font-semibold text-white disabled:opacity-50";
+  const input = "w-full rounded border border-slate-300 bg-white px-3 py-2 text-slate-800 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none";
+  const primary = "w-full rounded bg-amber-500 px-3 py-2 font-semibold text-black hover:bg-amber-400 disabled:opacity-50";
   const tab = (active: boolean) =>
-    `flex-1 rounded-md px-3 py-1.5 font-medium transition ${active ? "bg-gray-800 text-white" : "text-gray-400 hover:text-white"}`;
+    `flex-1 rounded-md px-3 py-1.5 font-medium transition ${active ? "bg-slate-900 text-white" : "text-slate-600 hover:text-slate-900"}`;
 
   return (
     <div className="mx-auto max-w-md px-4 py-20 text-center">
       <h1 className="text-3xl font-bold">{mode === "register" ? "Create your account" : "Sign in"}</h1>
-      <p className="mt-2 text-gray-400">Use your email and password, Google, or a sign-in link.</p>
+      <p className="mt-2 text-slate-600">Use your email and password, Google, or a sign-in link.</p>
 
       <div className="mt-8">
-        <div className="flex rounded-lg border border-gray-700 p-1 text-sm">
+        <div className="flex rounded-lg border border-slate-200 p-1 text-sm">
           <button type="button" onClick={() => { setMode("signin"); setError(null); setNotice(null); }} className={tab(mode === "signin" || mode === "forgot" || mode === "magic")}>
             Sign in
           </button>
@@ -155,7 +155,7 @@ export default function LoginPage() {
                     <button
                       type="button"
                       onClick={() => { setMode("forgot"); setError(null); setNotice(null); }}
-                      className="mt-2 text-[12px] text-gray-400 underline hover:text-white"
+                      className="mt-2 text-[12px] text-slate-600 underline hover:text-slate-800"
                     >
                       Forgot password?
                     </button>
@@ -170,23 +170,23 @@ export default function LoginPage() {
 
           {mode !== "magic" ? (
             <>
-              <div className="my-6 text-gray-500">or</div>
+              <div className="my-6 text-slate-500">or</div>
               <div className="flex justify-center">
-                {loading ? <p className="text-gray-400">Working…</p> : <GoogleSignInButton onSuccess={handleCredential} />}
+                {loading ? <p className="text-slate-600">Working…</p> : <GoogleSignInButton onSuccess={handleCredential} />}
               </div>
               <button
                 type="button"
                 onClick={() => { setMode("magic"); setError(null); setNotice(null); setSent(false); }}
-                className="block w-full text-center text-[12px] text-gray-400 underline hover:text-white"
+                className="block w-full text-center text-[12px] text-slate-600 underline hover:text-slate-800"
               >
                 Email me a one-time sign-in link instead
               </button>
             </>
           ) : (
             <div className="space-y-3">
-              <div className="my-2 text-gray-500">one-time sign-in link</div>
+              <div className="my-2 text-slate-500">one-time sign-in link</div>
               {sent ? (
-                <p className="text-sm text-green-400">Check your inbox for a sign-in link.</p>
+                <p className="text-sm text-green-600">Check your inbox for a sign-in link.</p>
               ) : (
                 <form onSubmit={handleMagicLink} className="space-y-3">
                   <input
@@ -206,15 +206,15 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => { setMode("signin"); setError(null); }}
-                className="block w-full text-center text-[12px] text-gray-400 underline hover:text-white"
+                className="block w-full text-center text-[12px] text-slate-600 underline hover:text-slate-800"
               >
                 Back to password sign-in
               </button>
             </div>
           )}
 
-          {notice && <p className="text-sm text-green-400">{notice}</p>}
-          {error && <p className="text-sm text-red-400">{error}</p>}
+          {notice && <p className="text-sm text-green-600">{notice}</p>}
+          {error && <p className="text-sm text-red-600">{error}</p>}
         </div>
       </div>
     </div>

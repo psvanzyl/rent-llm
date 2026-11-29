@@ -62,15 +62,15 @@ export default function Home() {
         </div>
         <div className="mx-auto max-w-6xl px-6 pt-20 pb-16">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs text-zinc-400 mb-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-100 px-4 py-1.5 text-xs text-slate-600 mb-6">
               <span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse" />
               European-hosted · OpenAI-compatible · Cancel monthly
             </div>
             <h1 className="font-display text-5xl sm:text-7xl font-bold tracking-tight leading-[1.05]">
               Rent a model.<br />
-              <span className="text-amber-400">Skip the GPU.</span>
+              <span className="text-amber-600">Skip the GPU.</span>
             </h1>
-            <p className="mt-6 text-lg text-zinc-400 max-w-xl leading-relaxed">
+            <p className="mt-6 text-lg text-slate-600 max-w-xl leading-relaxed">
               Two flagship models — sensei (qwen3.8) and bonsai — served from Europe. No token limits, no per-request billing —
               just a flat monthly price and an OpenAI-compatible endpoint you can
               drop into any existing SDK.
@@ -79,12 +79,12 @@ export default function Home() {
               <a href="/login" className="rounded-full bg-amber-400 px-6 py-3 text-sm font-semibold text-black hover:bg-amber-300 transition">
                 Get an API key
               </a>
-              <a href="/docs" className="rounded-full border border-white/15 px-6 py-3 text-sm font-medium hover:bg-white/5 transition">
+              <a href="/docs" className="rounded-full border border-slate-300 px-6 py-3 text-sm font-medium hover:bg-slate-100 transition">
                 Read the docs
               </a>
             </div>
-            <p className="mt-4 text-xs text-zinc-500">
-              Base URL: <code className="text-zinc-300">broomy.laserraptor.eu/api/v1</code>
+            <p className="mt-4 text-xs text-slate-500">
+              Base URL: <code className="text-slate-700">broomy.laserraptor.eu/api/v1</code>
             </p>
           </div>
         </div>
@@ -95,32 +95,32 @@ export default function Home() {
         <div className="grid lg:grid-cols-2 gap-10 items-start">
           <div>
             <h2 className="font-display text-2xl font-semibold">Drop-in replacement</h2>
-            <p className="mt-3 text-zinc-400 leading-relaxed">
+            <p className="mt-3 text-slate-600 leading-relaxed">
               Point any OpenAI SDK at Broomy. Change two lines — base URL and API key —
               and your existing code works unchanged. Streaming and function calling
               all supported.
             </p>
-            <ul className="mt-6 space-y-3 text-sm text-zinc-300">
+            <ul className="mt-6 space-y-3 text-sm text-slate-700">
               <li className="flex items-start gap-3">
-                <span className="mt-0.5 h-5 w-5 rounded-full bg-amber-400/15 text-amber-400 flex items-center justify-center text-xs font-bold">✓</span>
+                <span className="mt-0.5 h-5 w-5 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-xs font-bold">✓</span>
                 <span>262,144 token context window</span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="mt-0.5 h-5 w-5 rounded-full bg-amber-400/15 text-amber-400 flex items-center justify-center text-xs font-bold">✓</span>
+                <span className="mt-0.5 h-5 w-5 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-xs font-bold">✓</span>
                 <span>Text input, text output</span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="mt-0.5 h-5 w-5 rounded-full bg-amber-400/15 text-amber-400 flex items-center justify-center text-xs font-bold">✓</span>
+                <span className="mt-0.5 h-5 w-5 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-xs font-bold">✓</span>
                 <span>Server-sent events streaming</span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="mt-0.5 h-5 w-5 rounded-full bg-amber-400/15 text-amber-400 flex items-center justify-center text-xs font-bold">✓</span>
+                <span className="mt-0.5 h-5 w-5 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-xs font-bold">✓</span>
                 <span>EU-hosted — no US or China routing</span>
               </li>
             </ul>
           </div>
-          <div className="rounded-xl border border-white/10 bg-[#0d0d14] overflow-hidden shadow-2xl shadow-black/40">
-            <div className="flex items-center gap-1.5 border-b border-white/5 px-4 py-3">
+          <div className="rounded-xl border border-slate-800 bg-[#0f172a] overflow-hidden shadow-lg shadow-slate-200">
+            <div className="flex items-center gap-1.5 border-b border-slate-700/60 px-4 py-3">
               <div className="h-3 w-3 rounded-full bg-red-500/70" />
               <div className="h-3 w-3 rounded-full bg-yellow-500/70" />
               <div className="h-3 w-3 rounded-full bg-green-500/70" />
@@ -130,7 +130,7 @@ export default function Home() {
                     key={t}
                     onClick={() => setTab(t)}
                     className={`px-3 py-1 rounded text-xs font-medium transition ${
-                      tab === t ? "bg-white/10 text-white" : "text-zinc-500 hover:text-zinc-300"
+                      tab === t ? "bg-white/10 text-white" : "text-slate-400 hover:text-slate-200"
                     }`}
                   >
                     {t === "python" ? "Python" : t === "js" ? "JavaScript" : "cURL"}
@@ -138,7 +138,7 @@ export default function Home() {
                 ))}
               </div>
             </div>
-            <pre className="p-5 text-sm leading-relaxed overflow-x-auto text-zinc-300 font-mono">
+            <pre className="p-5 text-sm leading-relaxed overflow-x-auto text-slate-300 font-mono">
               <code>{CODE[tab]}</code>
             </pre>
           </div>
@@ -149,53 +149,53 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-6 py-16">
         <div className="text-center mb-12">
           <h2 className="font-display text-3xl sm:text-4xl font-bold">Simple, flat pricing</h2>
-          <p className="mt-3 text-zinc-400">Two models. Two plans. No token limits.</p>
+          <p className="mt-3 text-slate-600">Two models. Two plans. No token limits.</p>
         </div>
         <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
           {/* Basic */}
-          <div className="group relative rounded-2xl border border-white/10 bg-white/[0.02] p-8 transition hover:border-white/20">
+          <div className="group relative rounded-2xl border border-slate-200 bg-white p-8 transition hover:border-slate-300">
             <div className="flex items-baseline justify-between">
               <h3 className="font-display text-xl font-semibold">Basic</h3>
-              <span className="text-xs text-zinc-500 uppercase tracking-wider">Light use</span>
+              <span className="text-xs text-slate-500 uppercase tracking-wider">Light use</span>
             </div>
             <div className="mt-6 flex items-baseline gap-1">
               <span className="font-display text-5xl font-bold">€20</span>
-              <span className="text-zinc-500">/month</span>
+              <span className="text-slate-500">/month</span>
             </div>
-            <p className="mt-2 text-sm text-zinc-500">For occasional queries and small projects.</p>
-            <ul className="mt-8 space-y-3 text-sm text-zinc-300">
+            <p className="mt-2 text-sm text-slate-500">For occasional queries and small projects.</p>
+            <ul className="mt-8 space-y-3 text-sm text-slate-700">
               {FEATURES_BASIC.map((f) => (
                 <li key={f} className="flex items-start gap-3">
-                  <svg className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                  <svg className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                   </svg>
                   <span>{f}</span>
                 </li>
               ))}
             </ul>
-            <a href="/login" className="mt-8 block text-center rounded-full border border-white/15 px-6 py-3 text-sm font-medium hover:bg-white/5 transition">
+            <a href="/login" className="mt-8 block text-center rounded-full border border-slate-300 px-6 py-3 text-sm font-medium hover:bg-slate-100 transition">
               Start with Basic
             </a>
           </div>
 
           {/* Pro */}
-          <div className="group relative rounded-2xl border border-amber-400/30 bg-gradient-to-b from-amber-400/[0.06] to-transparent p-8 transition hover:border-amber-400/50">
+          <div className="group relative rounded-2xl border border-amber-300 bg-gradient-to-b from-amber-50 to-transparent p-8 transition hover:border-amber-400">
             <div className="absolute -top-3 left-8">
               <span className="rounded-full bg-amber-400 px-3 py-1 text-xs font-semibold text-black">Recommended</span>
             </div>
             <div className="flex items-baseline justify-between">
               <h3 className="font-display text-xl font-semibold">Pro</h3>
-              <span className="text-xs text-zinc-500 uppercase tracking-wider">Daily use</span>
+              <span className="text-xs text-slate-500 uppercase tracking-wider">Daily use</span>
             </div>
             <div className="mt-6 flex items-baseline gap-1">
               <span className="font-display text-5xl font-bold">€40</span>
-              <span className="text-zinc-500">/month</span>
+              <span className="text-slate-500">/month</span>
             </div>
-            <p className="mt-2 text-sm text-zinc-500">For daily workloads and production apps.</p>
-            <ul className="mt-8 space-y-3 text-sm text-zinc-300">
+            <p className="mt-2 text-sm text-slate-500">For daily workloads and production apps.</p>
+            <ul className="mt-8 space-y-3 text-sm text-slate-700">
               {FEATURES_PRO.map((f) => (
                 <li key={f} className="flex items-start gap-3">
-                  <svg className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                  <svg className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                   </svg>
                   <span>{f}</span>
@@ -207,15 +207,15 @@ export default function Home() {
             </a>
           </div>
         </div>
-        <div className="mt-10 max-w-3xl mx-auto rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8">
+        <div className="mt-10 max-w-3xl mx-auto rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
           <h3 className="font-display text-lg font-semibold">Per-token pricing reference</h3>
-          <p className="mt-1 text-sm text-zinc-500">
+          <p className="mt-1 text-sm text-slate-500">
             Plans above are flat monthly with unlimited tokens. If you pay per token elsewhere,
             these are our published rates for comparison — USD per 1M tokens.
           </p>
           <div className="mt-5 overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-white/5 text-left text-xs uppercase text-zinc-500">
+              <thead className="bg-slate-100 text-left text-xs uppercase text-slate-500">
                 <tr>
                   <th className="px-3 py-2">Model</th>
                   <th className="px-3 py-2 text-right">Input / 1M</th>
@@ -224,19 +224,19 @@ export default function Home() {
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-t border-white/5">
-                  <td className="px-3 py-2 text-zinc-200">sensei (qwen3.8)</td>
+                <tr className="border-t border-slate-200">
+                  <td className="px-3 py-2 text-slate-800">sensei (qwen3.8)</td>
                   <td className="px-3 py-2 text-right tabular-nums font-mono">$0.10</td>
                   <td className="px-3 py-2 text-right tabular-nums font-mono">$0.20</td>
-                  <td className="px-3 py-2 text-zinc-400">262k tokens</td>
+                  <td className="px-3 py-2 text-slate-600">262k tokens</td>
                 </tr>
-                <tr className="border-t border-white/5">
-                  <td className="px-3 py-2 text-zinc-200">bonsai (bonsai 2.5)</td>
+                <tr className="border-t border-slate-200">
+                  <td className="px-3 py-2 text-slate-800">bonsai (bonsai 2.5)</td>
                   <td className="px-3 py-2 text-right tabular-nums font-mono">$0.10</td>
                   <td className="px-3 py-2 text-right tabular-nums font-mono">$0.20</td>
-                  <td className="px-3 py-2 text-zinc-400">64k tokens</td>
+                  <td className="px-3 py-2 text-slate-600">64k tokens</td>
                 </tr>
-                <tr className="border-t border-white/5 text-zinc-500">
+                <tr className="border-t border-slate-200 text-slate-500">
                   <td className="px-3 py-2">DeepSeek V4.1 Flash (official, off-peak)</td>
                   <td className="px-3 py-2 text-right tabular-nums font-mono">$0.15</td>
                   <td className="px-3 py-2 text-right tabular-nums font-mono">$0.60</td>
@@ -245,24 +245,24 @@ export default function Home() {
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-xs text-zinc-600">
+          <p className="mt-3 text-xs text-slate-400">
             DeepSeek rates from api-docs.deepseek.com (off-peak; peak hours are double).
             On Broomy you never pay per token — the table is a comparison only.
           </p>
         </div>
-        <p className="mt-6 text-center text-xs text-zinc-600">
+        <p className="mt-6 text-center text-xs text-slate-400">
           Prices are net, plus statutory VAT. Cancel any month — no lock-in, no auto-renewal surprises.
         </p>
       </section>
 
       {/* Model specs */}
       <section className="mx-auto max-w-6xl px-6 py-16">
-        <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-8 sm:p-12">
+        <div className="rounded-2xl border border-slate-200 bg-white p-8 sm:p-12">
           <div className="grid sm:grid-cols-2 gap-8 items-center">
             <div>
-              <span className="text-xs text-amber-400 uppercase tracking-widest font-medium">The models</span>
+              <span className="text-xs text-amber-600 uppercase tracking-widest font-medium">The models</span>
               <h2 className="font-display text-3xl font-bold mt-2">sensei (qwen3.8)</h2>
-              <p className="mt-4 text-zinc-400 leading-relaxed">
+              <p className="mt-4 text-slate-600 leading-relaxed">
                 The flagship: a Qwen 3.8 flash model running on European infrastructure.
                 Slower than Claude or GPT-4, but unlimited tokens and a fraction of the price.
                 Ideal for batch processing, code review, document analysis, and
@@ -276,8 +276,8 @@ export default function Home() {
                 { label: "Output", value: "Text" },
                 { label: "Hosting", value: "EU only" },
               ].map((s) => (
-                <div key={s.label} className="rounded-lg border border-white/5 bg-white/[0.03] p-4">
-                  <p className="text-xs text-zinc-500 uppercase tracking-wider">{s.label}</p>
+                <div key={s.label} className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                  <p className="text-xs text-slate-500 uppercase tracking-wider">{s.label}</p>
                   <p className="mt-1 font-display text-lg font-semibold">{s.value}</p>
                 </div>
               ))}
@@ -297,14 +297,14 @@ export default function Home() {
             { q: "Are prices including VAT?", a: "No — all prices are net, plus statutory VAT. Intended for business use." },
             { q: "Can I use the OpenAI SDK?", a: "Yes. The API is fully OpenAI-compatible. Point any SDK at our base URL with your API key and it works." },
           ].map((f) => (
-            <details key={f.q} className="group rounded-xl border border-white/5 bg-white/[0.02] p-5">
-              <summary className="flex items-center justify-between cursor-pointer font-medium text-zinc-200 list-none">
+            <details key={f.q} className="group rounded-xl border border-slate-200 bg-white p-5">
+              <summary className="flex items-center justify-between cursor-pointer font-medium text-slate-800 list-none">
                 {f.q}
-                <svg className="h-4 w-4 text-zinc-500 transition group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <svg className="h-4 w-4 text-slate-500 transition group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
               </summary>
-              <p className="mt-3 text-sm text-zinc-400 leading-relaxed">{f.a}</p>
+              <p className="mt-3 text-sm text-slate-600 leading-relaxed">{f.a}</p>
             </details>
           ))}
         </div>
@@ -313,7 +313,7 @@ export default function Home() {
       {/* CTA */}
       <section className="mx-auto max-w-6xl px-6 py-20 text-center">
         <h2 className="font-display text-3xl sm:text-4xl font-bold">Start building today.</h2>
-        <p className="mt-3 text-zinc-400">No subscription minimums. No token limits. Just a model and an API key.</p>
+        <p className="mt-3 text-slate-600">No subscription minimums. No token limits. Just a model and an API key.</p>
         <div className="mt-8">
           <a href="/login" className="rounded-full bg-amber-400 px-8 py-3.5 text-sm font-semibold text-black hover:bg-amber-300 transition">
             Get your API key
@@ -322,28 +322,28 @@ export default function Home() {
       </section>
 
       {/* Legal */}
-      <footer className="border-t border-white/5 py-10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-6 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
+      <footer className="border-t border-slate-200 py-10">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
           <p>
             Broomy is a product of LaserRaptor · Den Haag, NL · KvK 92580114 ·{" "}
-            <a href="mailto:info@laserraptor.eu" className="text-zinc-400 hover:text-amber-400">
+            <a href="mailto:info@laserraptor.eu" className="text-slate-600 hover:text-amber-600">
               info@laserraptor.eu
             </a>
           </p>
           <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <a href="https://laserraptor.eu/legal/dpa" className="hover:text-amber-400">
+            <a href="https://laserraptor.eu/legal/dpa" className="hover:text-amber-600">
               DPA
             </a>
-            <span aria-hidden="true" className="text-zinc-700">
+            <span aria-hidden="true" className="text-slate-300">
               /
             </span>
-            <a href="https://laserraptor.eu/legal/sub-processors" className="hover:text-amber-400">
+            <a href="https://laserraptor.eu/legal/sub-processors" className="hover:text-amber-600">
               Sub-processors
             </a>
-            <span aria-hidden="true" className="text-zinc-700">
+            <span aria-hidden="true" className="text-slate-300">
               /
             </span>
-            <a href="https://laserraptor.eu/legal/privacy" className="hover:text-amber-400">
+            <a href="https://laserraptor.eu/legal/privacy" className="hover:text-amber-600">
               Privacy
             </a>
           </nav>

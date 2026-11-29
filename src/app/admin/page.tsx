@@ -95,9 +95,9 @@ function dt(iso: string | null): string {
 function Bar({ value, max, label }: { value: number; max: number; label: string }) {
   const pct = value > 0 && max > 0 ? Math.max(2, Math.round((value / max) * 100)) : 0;
   return (
-    <div className="relative w-full min-w-16 rounded bg-white/5">
-      <div className="absolute inset-y-0 left-0 rounded bg-amber-500/25" style={{ width: `${pct}%` }} />
-      <div className="relative px-2 py-1 text-right text-sm text-amber-200">{label}</div>
+    <div className="relative w-full min-w-16 rounded bg-slate-100">
+      <div className="absolute inset-y-0 left-0 rounded bg-amber-200" style={{ width: `${pct}%` }} />
+      <div className="relative px-2 py-1 text-right text-sm text-amber-700">{label}</div>
     </div>
   );
 }
@@ -110,7 +110,7 @@ function fmtMs(ms: number | null): string {
 
 function Tag({ text, tone }: { text: string; tone: "muted" | "amber" }) {
   return (
-    <span className={`ml-1.5 rounded px-1.5 py-0.5 text-[0.65rem] font-medium ${tone === "amber" ? "bg-amber-500/20 text-amber-300" : "bg-white/10 text-gray-400"}`}>
+    <span className={`ml-1.5 rounded px-1.5 py-0.5 text-[0.65rem] font-medium ${tone === "amber" ? "bg-amber-100 text-amber-600" : "bg-slate-100 text-slate-600"}`}>
       {text}
     </span>
   );
@@ -118,9 +118,9 @@ function Tag({ text, tone }: { text: string; tone: "muted" | "amber" }) {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-white/10 bg-white/5 px-4 py-3">
-      <div className="text-xs uppercase tracking-wide text-gray-400">{label}</div>
-      <div className="mt-1 text-xl font-bold text-amber-300">{value}</div>
+    <div className="rounded-lg border border-slate-200 bg-slate-100 px-4 py-3">
+      <div className="text-xs uppercase tracking-wide text-slate-600">{label}</div>
+      <div className="mt-1 text-xl font-bold text-amber-600">{value}</div>
     </div>
   );
 }
@@ -147,7 +147,7 @@ export default function AdminPage() {
     return () => { cancelled = true; };
   }, [days, router]);
 
-  if (loading && !report) return <div className="mx-auto max-w-5xl px-4 py-20 text-gray-400">Loading…</div>;
+  if (loading && !report) return <div className="mx-auto max-w-5xl px-4 py-20 text-slate-600">Loading…</div>;
 
   const maxDayTokens = report ? Math.max(1, ...report.perDay.map((d) => d.promptTokens + d.completionTokens)) : 1;
   const maxUserTokens = report ? Math.max(1, ...report.users.map((u) => u.window.promptTokens + u.window.completionTokens)) : 1;
@@ -157,7 +157,7 @@ export default function AdminPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold">Usage — administrator</h1>
-          <p className="text-sm text-gray-400">
+          <p className="text-sm text-slate-600">
             Who uses the server, when, and how many tokens.
             {report?.logSince ? ` Per-day history starts ${report.logSince.slice(0, 10)}.` : ""}
           </p>
@@ -167,7 +167,7 @@ export default function AdminPage() {
             <button
               key={d}
               onClick={() => setDays(d)}
-              className={`rounded px-3 py-1 text-sm ${days === d ? "bg-amber-500 text-black" : "bg-white/10 text-gray-300 hover:bg-white/20"}`}
+              className={`rounded px-3 py-1 text-sm ${days === d ? "bg-amber-500 text-black" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`}
             >
               {d}d
             </button>
@@ -175,7 +175,7 @@ export default function AdminPage() {
         </div>
       </div>
 
-      {error && <div className="mt-6 rounded border border-red-500/40 bg-red-500/10 px-4 py-3 text-red-300">{error}</div>}
+      {error && <div className="mt-6 rounded border border-red-200 bg-red-50 px-4 py-3 text-red-600">{error}</div>}
 
       {report && (
         <>
@@ -191,10 +191,10 @@ export default function AdminPage() {
           </div>
 
           <h2 className="mt-10 text-lg font-semibold">Users</h2>
-          <p className="text-sm text-gray-400">Tokens per user in the selected window. All-time totals include history before the log existed.</p>
-          <div className="mt-3 overflow-x-auto rounded-lg border border-white/10">
+          <p className="text-sm text-slate-600">Tokens per user in the selected window. All-time totals include history before the log existed.</p>
+          <div className="mt-3 overflow-x-auto rounded-lg border border-slate-200">
             <table className="w-full text-sm">
-              <thead className="bg-white/5 text-left text-xs uppercase text-gray-400">
+              <thead className="bg-slate-100 text-left text-xs uppercase text-slate-600">
                 <tr>
                   <th className="px-3 py-2">User</th>
                   <th className="px-3 py-2">Plan</th>
@@ -208,42 +208,42 @@ export default function AdminPage() {
               </thead>
               <tbody>
                 {report.users.map((u) => (
-                  <tr key={u.id} className="border-t border-white/5 align-top">
+                  <tr key={u.id} className="border-t border-slate-200 align-top">
                     <td className="px-3 py-2">
-                      <div className="font-medium text-white">{u.name || u.email}</div>
-                      {u.name && <div className="text-xs text-gray-400">{u.email}</div>}
-                      <div className="text-xs text-gray-500">
+                      <div className="font-medium text-slate-900">{u.name || u.email}</div>
+                      {u.name && <div className="text-xs text-slate-600">{u.email}</div>}
+                      <div className="text-xs text-slate-500">
                         keys: {u.keys.map((k) => k.name + (k.revokedAt ? " (revoked)" : "")).join(", ") || "none"}
                       </div>
                     </td>
                     <td className="px-3 py-2">
-                      <span className={`rounded px-2 py-0.5 text-xs ${u.tier === "pro" ? "bg-purple-500/20 text-purple-300" : u.tier ? "bg-sky-500/20 text-sky-300" : "bg-white/10 text-gray-400"}`}>
+                      <span className={`rounded px-2 py-0.5 text-xs ${u.tier === "pro" ? "bg-purple-100 text-purple-600" : u.tier ? "bg-sky-100 text-sky-600" : "bg-slate-100 text-slate-600"}`}>
                         {u.tier || "free"}
                       </span>
                       {u.subscriptionUntil && (
-                        <div className="mt-1 whitespace-nowrap text-xs text-gray-500">until {u.subscriptionUntil.slice(0, 10)}</div>
+                        <div className="mt-1 whitespace-nowrap text-xs text-slate-500">until {u.subscriptionUntil.slice(0, 10)}</div>
                       )}
                     </td>
-                    <td className="px-3 py-2 text-gray-200">{fmt(u.window.requests)}</td>
+                    <td className="px-3 py-2 text-slate-800">{fmt(u.window.requests)}</td>
                     <td className="px-3 py-2"><Bar value={u.window.promptTokens} max={maxUserTokens} label={fmt(u.window.promptTokens)} /></td>
                     <td className="px-3 py-2"><Bar value={u.window.completionTokens} max={maxUserTokens} label={fmt(u.window.completionTokens)} /></td>
-                    <td className="px-3 py-2 whitespace-nowrap text-gray-400">{dt(u.window.firstAt)}</td>
-                    <td className="px-3 py-2 whitespace-nowrap text-gray-400">{dt(u.window.lastAt || u.allTime.lastUsedAt)}</td>
-                    <td className="px-3 py-2 text-gray-300">{fmt(u.allTime.promptTokens + u.allTime.completionTokens)}</td>
+                    <td className="px-3 py-2 whitespace-nowrap text-slate-600">{dt(u.window.firstAt)}</td>
+                    <td className="px-3 py-2 whitespace-nowrap text-slate-600">{dt(u.window.lastAt || u.allTime.lastUsedAt)}</td>
+                    <td className="px-3 py-2 text-slate-700">{fmt(u.allTime.promptTokens + u.allTime.completionTokens)}</td>
                   </tr>
                 ))}
                 {report.users.length === 0 && (
-                  <tr><td colSpan={8} className="px-3 py-6 text-center text-gray-500">No usage recorded in this window.</td></tr>
+                  <tr><td colSpan={8} className="px-3 py-6 text-center text-slate-500">No usage recorded in this window.</td></tr>
                 )}
               </tbody>
             </table>
           </div>
 
           <h2 className="mt-10 text-lg font-semibold">Days</h2>
-          <p className="text-sm text-gray-400">Platform totals per day, active users included.</p>
-          <div className="mt-3 overflow-x-auto rounded-lg border border-white/10">
+          <p className="text-sm text-slate-600">Platform totals per day, active users included.</p>
+          <div className="mt-3 overflow-x-auto rounded-lg border border-slate-200">
             <table className="w-full text-sm">
-              <thead className="bg-white/5 text-left text-xs uppercase text-gray-400">
+              <thead className="bg-slate-100 text-left text-xs uppercase text-slate-600">
                 <tr>
                   <th className="px-3 py-2">Date</th>
                   <th className="px-3 py-2">Active users</th>
@@ -254,14 +254,14 @@ export default function AdminPage() {
               </thead>
               <tbody>
                 {[...report.perDay].reverse().map((d) => (
-                  <tr key={d.date} className="border-t border-white/5">
-                    <td className="px-3 py-2 text-white">{d.date}</td>
-                    <td className="px-3 py-2 text-gray-200">{Object.keys(d.users).length}</td>
-                    <td className="px-3 py-2 text-gray-200">{fmt(d.requests)}</td>
+                  <tr key={d.date} className="border-t border-slate-200">
+                    <td className="px-3 py-2 text-slate-900">{d.date}</td>
+                    <td className="px-3 py-2 text-slate-800">{Object.keys(d.users).length}</td>
+                    <td className="px-3 py-2 text-slate-800">{fmt(d.requests)}</td>
                     <td className="px-3 py-2">
                       <Bar value={d.promptTokens + d.completionTokens} max={maxDayTokens} label={fmt(d.promptTokens + d.completionTokens)} />
                     </td>
-                    <td className="px-3 py-2 text-xs text-gray-400">
+                    <td className="px-3 py-2 text-xs text-slate-600">
                       {Object.entries(d.users)
                         .map(([uid, v]) => {
                           const u = report.users.find((x) => x.id === uid);
@@ -272,17 +272,17 @@ export default function AdminPage() {
                   </tr>
                 ))}
                 {report.perDay.length === 0 && (
-                  <tr><td colSpan={5} className="px-3 py-6 text-center text-gray-500">No activity in this window.</td></tr>
+                  <tr><td colSpan={5} className="px-3 py-6 text-center text-slate-500">No activity in this window.</td></tr>
                 )}
               </tbody>
             </table>
           </div>
 
           <h2 className="mt-10 text-lg font-semibold">Sessions</h2>
-          <p className="text-sm text-gray-400">Activity per key: calls less than 30 minutes apart form one session. Aggregated history rows are excluded.</p>
-          <div className="mt-3 overflow-x-auto rounded-lg border border-white/10">
+          <p className="text-sm text-slate-600">Activity per key: calls less than 30 minutes apart form one session. Aggregated history rows are excluded.</p>
+          <div className="mt-3 overflow-x-auto rounded-lg border border-slate-200">
             <table className="w-full text-sm">
-              <thead className="bg-white/5 text-left text-xs uppercase text-gray-400">
+              <thead className="bg-slate-100 text-left text-xs uppercase text-slate-600">
                 <tr>
                   <th className="px-3 py-2 whitespace-nowrap">Start</th>
                   <th className="px-3 py-2 whitespace-nowrap">End</th>
@@ -296,31 +296,31 @@ export default function AdminPage() {
               </thead>
               <tbody>
                 {report.sessions.map((s, i) => (
-                  <tr key={s.keyId + s.start + i} className="border-t border-white/5">
-                    <td className="px-3 py-2 whitespace-nowrap tabular-nums text-gray-400">{dt(s.start)}</td>
-                    <td className="px-3 py-2 whitespace-nowrap tabular-nums text-gray-400">{dt(s.end)}</td>
-                    <td className="px-3 py-2 text-gray-200">{s.userEmail}</td>
-                    <td className="px-3 py-2 text-gray-300">{s.keyName}</td>
-                    <td className="px-3 py-2 font-mono text-xs text-gray-400">{s.models.map(displayModel).join(", ") || "—"}</td>
-                    <td className="px-3 py-2 tabular-nums text-gray-200">{s.calls}</td>
-                    <td className="px-3 py-2 text-right tabular-nums font-mono text-gray-200">{fmt(s.pt)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums font-mono text-gray-200">{fmt(s.ct)}</td>
+                  <tr key={s.keyId + s.start + i} className="border-t border-slate-200">
+                    <td className="px-3 py-2 whitespace-nowrap tabular-nums text-slate-600">{dt(s.start)}</td>
+                    <td className="px-3 py-2 whitespace-nowrap tabular-nums text-slate-600">{dt(s.end)}</td>
+                    <td className="px-3 py-2 text-slate-800">{s.userEmail}</td>
+                    <td className="px-3 py-2 text-slate-700">{s.keyName}</td>
+                    <td className="px-3 py-2 font-mono text-xs text-slate-600">{s.models.map(displayModel).join(", ") || "—"}</td>
+                    <td className="px-3 py-2 tabular-nums text-slate-800">{s.calls}</td>
+                    <td className="px-3 py-2 text-right tabular-nums font-mono text-slate-800">{fmt(s.pt)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums font-mono text-slate-800">{fmt(s.ct)}</td>
                   </tr>
                 ))}
                 {report.sessions.length === 0 && (
-                  <tr><td colSpan={8} className="px-3 py-6 text-center text-gray-500">No per-call sessions yet — sessions start with per-call logging.</td></tr>
+                  <tr><td colSpan={8} className="px-3 py-6 text-center text-slate-500">No per-call sessions yet — sessions start with per-call logging.</td></tr>
                 )}
               </tbody>
             </table>
           </div>
 
           <h2 className="mt-10 text-lg font-semibold">Request log</h2>
-          <p className="text-sm text-gray-400">
+          <p className="text-sm text-slate-600">
             Newest calls in the window (max 200). "Input" shows cache reads underneath when present.
           </p>
-          <div className="mt-3 overflow-x-auto rounded-lg border border-white/10">
+          <div className="mt-3 overflow-x-auto rounded-lg border border-slate-200">
             <table className="w-full text-sm">
-              <thead className="bg-white/5 text-left text-xs uppercase text-gray-400">
+              <thead className="bg-slate-100 text-left text-xs uppercase text-slate-600">
                 <tr>
                   <th className="px-3 py-2 whitespace-nowrap">Time</th>
                   <th className="px-3 py-2">User</th>
@@ -331,36 +331,36 @@ export default function AdminPage() {
                   <th className="px-3 py-2 text-right">Duration</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-slate-100">
                 {report.calls.map((c, i) => (
                   <tr key={c.ts + c.userEmail + i}>
-                    <td className="px-3 py-2 whitespace-nowrap tabular-nums text-gray-400">{dt(c.ts)}</td>
-                    <td className="px-3 py-2 text-gray-200">{c.userEmail}</td>
-                    <td className="px-3 py-2 text-gray-300">
+                    <td className="px-3 py-2 whitespace-nowrap tabular-nums text-slate-600">{dt(c.ts)}</td>
+                    <td className="px-3 py-2 text-slate-800">{c.userEmail}</td>
+                    <td className="px-3 py-2 text-slate-700">
                       <span className="inline-flex flex-wrap items-center gap-1">
                         <span className="whitespace-nowrap">{c.keyName}</span>
                         {c.stream && <Tag text="stream" tone="muted" />}
                         {c.backfilled && <Tag text="aggregated" tone="amber" />}
                       </span>
                     </td>
-                    <td className="px-3 py-2 font-mono text-xs text-gray-400">{displayModel(c.model)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums font-mono text-gray-200">
+                    <td className="px-3 py-2 font-mono text-xs text-slate-600">{displayModel(c.model)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums font-mono text-slate-800">
                       {fmt(c.pt)}
-                      {c.ca > 0 && <div className="whitespace-nowrap text-[0.65rem] text-gray-500">{fmt(c.ca)} cache read</div>}
-                      {c.requests > 1 && <div className="text-[0.65rem] text-gray-500">{c.requests} calls</div>}
+                      {c.ca > 0 && <div className="whitespace-nowrap text-[0.65rem] text-slate-500">{fmt(c.ca)} cache read</div>}
+                      {c.requests > 1 && <div className="text-[0.65rem] text-slate-500">{c.requests} calls</div>}
                     </td>
-                    <td className="px-3 py-2 text-right tabular-nums font-mono text-gray-200">{fmt(c.ct)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-gray-400">{fmtMs(c.ms)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums font-mono text-slate-800">{fmt(c.ct)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-slate-600">{fmtMs(c.ms)}</td>
                   </tr>
                 ))}
                 {report.calls.length === 0 && (
-                  <tr><td colSpan={7} className="px-3 py-6 text-center text-gray-500">No calls recorded in this window.</td></tr>
+                  <tr><td colSpan={7} className="px-3 py-6 text-center text-slate-500">No calls recorded in this window.</td></tr>
                 )}
               </tbody>
             </table>
           </div>
 
-          <p className="mt-6 text-xs text-gray-500">Generated {dt(report.generatedAt)} UTC. Times are UTC.</p>
+          <p className="mt-6 text-xs text-slate-500">Generated {dt(report.generatedAt)} UTC. Times are UTC.</p>
         </>
       )}
     </div>
