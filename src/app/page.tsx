@@ -234,7 +234,7 @@ export default function Home() {
                   <td className="px-3 py-2 text-slate-800">bonsai (qwen3.8-27b)</td>
                   <td className="px-3 py-2 text-right tabular-nums font-mono">$0.10</td>
                   <td className="px-3 py-2 text-right tabular-nums font-mono">$0.20</td>
-                  <td className="px-3 py-2 text-slate-600">64k tokens</td>
+                  <td className="px-3 py-2 text-slate-600">48k tokens</td>
                 </tr>
                 <tr className="border-t border-slate-200 text-slate-500">
                   <td className="px-3 py-2">DeepSeek V4.1 Flash (official, off-peak)</td>
@@ -266,7 +266,7 @@ export default function Home() {
               <p className="mt-4 text-slate-600 leading-relaxed">
                 Two Qwen models on European infrastructure. sensei runs Qwen4 35B
                 (Mixture-of-Experts, 262k context) for heavier work; bonsai runs
-                Qwen3.8 27B (64k context) for fast, cheap throughput. Slower than
+                Qwen3.8 27B (48k context) for fast, cheap throughput. Slower than
                 Claude or GPT-4, but unlimited tokens and a fraction of the price.
                 Ideal for batch processing, code review, document analysis, and
                 anything where throughput matters more than latency.
@@ -274,7 +274,7 @@ export default function Home() {
             </div>
             <div className="grid grid-cols-2 gap-4">
               {[
-                { label: "Context", value: "262k / 64k" },
+                { label: "Context", value: "262k / 48k" },
                 { label: "Input", value: "Text" },
                 { label: "Output", value: "Text" },
                 { label: "Hosting", value: "EU only" },
