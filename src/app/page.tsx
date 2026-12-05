@@ -261,7 +261,8 @@ export default function Home() {
           <div className="grid sm:grid-cols-2 gap-8 items-center">
             <div>
               <span className="text-xs text-amber-600 uppercase tracking-widest font-medium">The models</span>
-              <h2 className="font-display text-3xl font-bold mt-2">sensei (qwen4-35b) &middot; bonsai (qwen3.6)</h2>
+              <h2 className="font-display text-3xl font-bold mt-2">sensei (qwen4-35b)</h2>
+              <p className="font-display text-xl font-semibold text-slate-500">bonsai (qwen3.6)</p>
               <p className="mt-4 text-slate-600 leading-relaxed">
                 Two Qwen models on European infrastructure. sensei runs Qwen4 35B
                 (Mixture-of-Experts, 262k context) for heavier work; bonsai runs
