@@ -19,11 +19,11 @@ export default function Docs() {
         Two models. Pass an id in the <code className="text-amber-600">model</code> field.
       </p>
       <pre className="mt-3 rounded-lg border border-slate-800 bg-[#0f172a] p-4 text-sm overflow-x-auto text-slate-300">
-{`model="sensei"   sensei (qwen3.8)   262k context  $0.10 in / $0.20 out per 1M tokens
-model="bonsai"   bonsai (bonsai 2.5) 64k context   $0.10 in / $0.20 out per 1M tokens`}
+{`model="sensei"   sensei (qwen4-35b) 262k context  $0.10 in / $0.20 out per 1M tokens
+model="bonsai"   bonsai (qwen3.6)  64k context   $0.10 in / $0.20 out per 1M tokens`}
       </pre>
       <p className="mt-2 text-sm text-slate-500">
-        Legacy model ids (qwen3.8-flash-next-ud-q4_k_xl, sensei-qwen3.8-flash, bonsai-2-27b
+        Legacy model ids (qwen4-35b-a3b-ud-q4_k_xl, qwen3.8-flash-next-ud-q4_k_xl, sensei-qwen3.8-flash, bonsai-2-27b
         and other engine aliases) are still accepted and map to the models above.
         Rates are a reference for comparison with per-token APIs; Broomy plans are flat monthly.
       </p>

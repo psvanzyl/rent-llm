@@ -10,14 +10,14 @@ export interface ModelEntry {
 export const MODELS: ModelEntry[] = [
   {
     id: 'sensei',
-    display: 'sensei (qwen3.8)',
-    backendId: 'qwen3.8-flash-next-ud-q4_k_xl',
+    display: 'sensei (qwen4-35b)',
+    backendId: 'qwen4-35b-a3b-ud-q4_k_xl',
     contextLength: 262144,
     pricePerMTok: { input: 0.1, output: 0.2 },
   },
   {
     id: 'bonsai',
-    display: 'bonsai (bonsai 2.5)',
+    display: 'bonsai (qwen3.6)',
     backendId: 'bonsai-2.5-27b',
     contextLength: 65536,
     pricePerMTok: { input: 0.1, output: 0.2 },
@@ -25,6 +25,9 @@ export const MODELS: ModelEntry[] = [
 ];
 // Legacy/alias ids still accepted on chat completions.
 const ALIASES: Record<string, string> = {
+  'qwen4-35b-a3b-ud-q4_k_xl': 'sensei',
+  'sensei-qwen4': 'sensei',
+  'qwen4': 'sensei',
   'qwen3.8-flash-next-ud-q4_k_xl': 'sensei',
   'qwen3.8-flash': 'sensei',
   'qwen3.8-flash-next-iq3_s': 'sensei',

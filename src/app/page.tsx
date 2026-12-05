@@ -23,7 +23,7 @@ const client = new OpenAI({
 });
 
 const reply = await client.chat.completions.create({
-  model: "qwen3.8-flash-next-ud-q4_k_xl",
+  model: "sensei",
   messages: [{ role: "user", content: "Hello!" }],
 });
 console.log(reply.choices[0].message.content);`,
@@ -71,7 +71,7 @@ export default function Home() {
               <span className="text-amber-600">Skip the GPU.</span>
             </h1>
             <p className="mt-6 text-lg text-slate-600 max-w-xl leading-relaxed">
-              Two flagship models — sensei (qwen3.8) and bonsai — served from Europe. No token limits, no per-request billing —
+              Two flagship models — sensei (qwen4-35b) and bonsai (qwen3.6) — served from Europe. No token limits, no per-request billing —
               just a flat monthly price and an OpenAI-compatible endpoint you can
               drop into any existing SDK.
             </p>
@@ -225,13 +225,13 @@ export default function Home() {
               </thead>
               <tbody>
                 <tr className="border-t border-slate-200">
-                  <td className="px-3 py-2 text-slate-800">sensei (qwen3.8)</td>
+                  <td className="px-3 py-2 text-slate-800">sensei (qwen4-35b)</td>
                   <td className="px-3 py-2 text-right tabular-nums font-mono">$0.10</td>
                   <td className="px-3 py-2 text-right tabular-nums font-mono">$0.20</td>
                   <td className="px-3 py-2 text-slate-600">262k tokens</td>
                 </tr>
                 <tr className="border-t border-slate-200">
-                  <td className="px-3 py-2 text-slate-800">bonsai (bonsai 2.5)</td>
+                  <td className="px-3 py-2 text-slate-800">bonsai (qwen3.6)</td>
                   <td className="px-3 py-2 text-right tabular-nums font-mono">$0.10</td>
                   <td className="px-3 py-2 text-right tabular-nums font-mono">$0.20</td>
                   <td className="px-3 py-2 text-slate-600">64k tokens</td>
@@ -261,17 +261,19 @@ export default function Home() {
           <div className="grid sm:grid-cols-2 gap-8 items-center">
             <div>
               <span className="text-xs text-amber-600 uppercase tracking-widest font-medium">The models</span>
-              <h2 className="font-display text-3xl font-bold mt-2">sensei (qwen3.8)</h2>
+              <h2 className="font-display text-3xl font-bold mt-2">sensei (qwen4-35b) &middot; bonsai (qwen3.6)</h2>
               <p className="mt-4 text-slate-600 leading-relaxed">
-                The flagship: a Qwen 3.8 flash model running on European infrastructure.
-                Slower than Claude or GPT-4, but unlimited tokens and a fraction of the price.
+                Two Qwen models on European infrastructure. sensei runs Qwen4 35B
+                (Mixture-of-Experts, 262k context) for heavier work; bonsai runs
+                Qwen3.6 27B (64k context) for fast, cheap throughput. Slower than
+                Claude or GPT-4, but unlimited tokens and a fraction of the price.
                 Ideal for batch processing, code review, document analysis, and
                 anything where throughput matters more than latency.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-4">
               {[
-                { label: "Context", value: "sensei 262k" },
+                { label: "Context", value: "262k / 64k" },
                 { label: "Input", value: "Text" },
                 { label: "Output", value: "Text" },
                 { label: "Hosting", value: "EU only" },
