@@ -21,7 +21,7 @@ export default function Docs() {
       <pre className="mt-3 rounded-lg border border-slate-800 bg-[#0f172a] p-4 text-sm overflow-x-auto text-slate-300">
 {`model="sensei"   sensei (qwen4-35b)
   262k context  $0.10 in / $0.20 out per 1M
-model="bonsai"   bonsai (qwen3.6)
+model="bonsai"   bonsai (qwen3.6-27b)
   64k context   $0.10 in / $0.20 out per 1M`}
       </pre>
       <p className="mt-2 text-sm text-slate-500">

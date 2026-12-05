@@ -71,7 +71,7 @@ export default function Home() {
               <span className="text-amber-600">Skip the GPU.</span>
             </h1>
             <p className="mt-6 text-lg text-slate-600 max-w-xl leading-relaxed">
-              Two flagship models — sensei (qwen4-35b) and bonsai (qwen3.6) — served from Europe. No token limits, no per-request billing —
+              Two flagship models — sensei (qwen4-35b) and bonsai (qwen3.6-27b) — served from Europe. No token limits, no per-request billing —
               just a flat monthly price and an OpenAI-compatible endpoint you can
               drop into any existing SDK.
             </p>
@@ -231,7 +231,7 @@ export default function Home() {
                   <td className="px-3 py-2 text-slate-600">262k tokens</td>
                 </tr>
                 <tr className="border-t border-slate-200">
-                  <td className="px-3 py-2 text-slate-800">bonsai (qwen3.6)</td>
+                  <td className="px-3 py-2 text-slate-800">bonsai (qwen3.6-27b)</td>
                   <td className="px-3 py-2 text-right tabular-nums font-mono">$0.10</td>
                   <td className="px-3 py-2 text-right tabular-nums font-mono">$0.20</td>
                   <td className="px-3 py-2 text-slate-600">64k tokens</td>
@@ -262,7 +262,7 @@ export default function Home() {
             <div>
               <span className="text-xs text-amber-600 uppercase tracking-widest font-medium">The models</span>
               <h2 className="font-display text-3xl font-bold mt-2">sensei (qwen4-35b)</h2>
-              <p className="font-display text-xl font-semibold text-slate-500">bonsai (qwen3.6)</p>
+              <p className="font-display text-xl font-semibold text-slate-500">bonsai (qwen3.6-27b)</p>
               <p className="mt-4 text-slate-600 leading-relaxed">
                 Two Qwen models on European infrastructure. sensei runs Qwen4 35B
                 (Mixture-of-Experts, 262k context) for heavier work; bonsai runs

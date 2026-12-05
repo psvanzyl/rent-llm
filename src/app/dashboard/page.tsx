@@ -281,7 +281,7 @@ export default function Dashboard() {
             Base URL: <code className="text-amber-600">https://broomy.laserraptor.eu/api/v1</code>
           </p>
           <p className="text-sm text-slate-600">
-            Models: <code className="text-amber-600">sensei</code> (qwen4-35b, 262k ctx · $0.10 in / $0.20 out per 1M) · <code className="text-amber-600">bonsai</code> (qwen3.6, 64k ctx · $0.10 in / $0.20 out per 1M)
+            Models: <code className="text-amber-600">sensei</code> (qwen4-35b, 262k ctx · $0.10 in / $0.20 out per 1M) · <code className="text-amber-600">bonsai</code> (qwen3.6-27b, 64k ctx · $0.10 in / $0.20 out per 1M)
           </p>
           {myUsage && (
             <div className="mt-4">
