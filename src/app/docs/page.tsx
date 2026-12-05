@@ -22,7 +22,7 @@ export default function Docs() {
 {`model="sensei"   sensei (qwen4-35b)
   262k context  $0.10 in / $0.20 out per 1M
 model="bonsai"   bonsai (qwen3.8-27b)
-  48k context   $0.10 in / $0.20 out per 1M`}
+  64k context   $0.10 in / $0.20 out per 1M`}
       </pre>
       <p className="mt-2 text-sm text-slate-500">
         Legacy model ids (qwen4-35b-a3b-ud-q4_k_xl, qwen3.8-flash-next-ud-q4_k_xl, sensei-qwen3.8-flash, bonsai-2-27b

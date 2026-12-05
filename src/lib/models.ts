@@ -19,7 +19,7 @@ export const MODELS: ModelEntry[] = [
     id: 'bonsai',
     display: 'bonsai (qwen3.8-27b)',
     backendId: 'bonsai-2.5-27b',
-    contextLength: 49152,
+    contextLength: 65536,
     pricePerMTok: { input: 0.1, output: 0.2 },
   },
 ];
