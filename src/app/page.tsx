@@ -264,7 +264,7 @@ export default function Home() {
                 anything where throughput matters more than latency.
               </p>
               <p className="mt-4 text-sm text-slate-500">
-                Coming soon: speech-to-text transcription (WhisperX), on the same EU infrastructure.
+                Included with Pro: unlimited speech-to-text transcription (WhisperX) — speakr.laserraptor.eu.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-4">

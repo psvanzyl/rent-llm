@@ -29,7 +29,7 @@ export default function Docs() {
         Rates are a reference for comparison with per-token APIs; Broomy plans are flat monthly.
       </p>
       <p className="mt-2 text-sm text-slate-500">
-        Coming soon: speech-to-text transcription (WhisperX), on the same EU infrastructure.
+        Included with Pro: unlimited speech-to-text transcription (WhisperX) — speakr.laserraptor.eu.
       </p>
 
       <h2 className="mt-8 text-lg font-semibold">List models</h2>

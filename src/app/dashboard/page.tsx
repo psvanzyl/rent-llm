@@ -224,6 +224,27 @@ export default function Dashboard() {
         )}
       </section>
 
+      <section className="mt-8 rounded-lg border border-slate-200 bg-white p-4">
+        <h2 className="text-lg font-semibold">Transcription</h2>
+        {billing?.active && billing.tier === "pro" ? (
+          <>
+            <p className="mt-2 text-sm text-slate-700">
+              Unlimited speech-to-text (WhisperX), included with Pro. Sign in with your
+              Broomy account — your Speakr account is created automatically on first sign-in.
+            </p>
+            <a
+              href="https://speakr.laserraptor.eu"
+              className="mt-3 inline-block rounded-md bg-amber-500 px-4 py-2 text-sm font-medium text-black hover:bg-amber-400"
+            >
+              Open Speakr
+            </a>
+          </>
+        ) : (
+          <p className="mt-2 text-sm text-slate-600">
+            Speech-to-text transcription is part of Broomy — included with the Pro plan.
+          </p>
+        )}
+      </section>
       <section className="mt-8">
         <h2 className="text-lg font-semibold">Create API key</h2>
         {billing?.active ? (
