@@ -1,5 +1,5 @@
 // Single source of truth for the Broomy model catalogue.
-// Public API ids are 'sensei' and 'bonsai'; engine ids stay internal.
+// Public API id is 'sensei'; engine ids stay internal.
 export interface ModelEntry {
   id: string;           // public API id
   display: string;      // UI display name
@@ -15,13 +15,6 @@ export const MODELS: ModelEntry[] = [
     contextLength: 262144,
     pricePerMTok: { input: 0.1, output: 0.2 },
   },
-  {
-    id: 'bonsai',
-    display: 'bonsai (qwen3.8-27b)',
-    backendId: 'bonsai-2.5-27b',
-    contextLength: 65536,
-    pricePerMTok: { input: 0.1, output: 0.2 },
-  },
 ];
 // Legacy/alias ids still accepted on chat completions.
 const ALIASES: Record<string, string> = {
@@ -35,15 +28,15 @@ const ALIASES: Record<string, string> = {
   'sensei-qwen3.8': 'sensei',
   'qwen3.8': 'sensei',
   'qwen3.8-flash-next': 'sensei',
-  'bonsai': 'bonsai',
-  'bonsai-2.5': 'bonsai',
-  'bonsai-2.5-27b': 'bonsai',
-  'bonsai2.5': 'bonsai',
+  // Retired bonsai ids keep resolving so old API clients do not break.
+  'bonsai': 'sensei',
+  'bonsai-2.5': 'sensei',
+  'bonsai-2.5-27b': 'sensei',
+  'bonsai2.5': 'sensei',
 };
 export function resolveModelId(model: string): string {
   const m = (model || '').trim().toLowerCase();
   if (ALIASES[m]) return ALIASES[m];
-  if (m === 'bonsai' || m.startsWith('bonsai-2.5') || m === 'bonsai2.5') return 'bonsai';
   if (m.startsWith('bonsai')) return 'sensei'; // retired model: route to the main brain
   return 'sensei'; // unknown ids default to the main model
 }

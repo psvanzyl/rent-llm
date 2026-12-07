@@ -71,9 +71,9 @@ export default function Home() {
               <span className="text-amber-600">Skip the GPU.</span>
             </h1>
             <p className="mt-6 text-lg text-slate-600 max-w-xl leading-relaxed">
-              Two flagship models — sensei (qwen4-35b) and bonsai (qwen3.8-27b) — served from Europe. No token limits, no per-request billing —
-              just a flat monthly price and an OpenAI-compatible endpoint you can
-              drop into any existing SDK.
+              sensei (Qwen4-35B) — served from Europe under an Apache 2.0 license. No token limits,
+              no per-request billing — just a flat monthly price and an OpenAI-compatible endpoint
+              you can drop into any existing SDK.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a href="/login" className="rounded-full bg-amber-400 px-6 py-3 text-sm font-semibold text-black hover:bg-amber-300 transition">
@@ -149,7 +149,7 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-6 py-16">
         <div className="text-center mb-12">
           <h2 className="font-display text-3xl sm:text-4xl font-bold">Simple, flat pricing</h2>
-          <p className="mt-3 text-slate-600">Two models. Two plans. No token limits.</p>
+          <p className="mt-3 text-slate-600">One model. Two plans. No token limits.</p>
         </div>
         <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
           {/* Basic */}
@@ -230,12 +230,6 @@ export default function Home() {
                   <td className="px-3 py-2 text-right tabular-nums font-mono">$0.20</td>
                   <td className="px-3 py-2 text-slate-600">262k tokens</td>
                 </tr>
-                <tr className="border-t border-slate-200">
-                  <td className="px-3 py-2 text-slate-800">bonsai (qwen3.8-27b)</td>
-                  <td className="px-3 py-2 text-right tabular-nums font-mono">$0.10</td>
-                  <td className="px-3 py-2 text-right tabular-nums font-mono">$0.20</td>
-                  <td className="px-3 py-2 text-slate-600">64k tokens</td>
-                </tr>
                 <tr className="border-t border-slate-200 text-slate-500">
                   <td className="px-3 py-2">DeepSeek V4.1 Flash (official, off-peak)</td>
                   <td className="px-3 py-2 text-right tabular-nums font-mono">$0.15</td>
@@ -260,21 +254,23 @@ export default function Home() {
         <div className="rounded-2xl border border-slate-200 bg-white p-8 sm:p-12">
           <div className="grid sm:grid-cols-2 gap-8 items-center">
             <div>
-              <span className="text-xs text-amber-600 uppercase tracking-widest font-medium">The models</span>
+              <span className="text-xs text-amber-600 uppercase tracking-widest font-medium">The model</span>
               <h2 className="font-display text-3xl font-bold mt-2">sensei (qwen4-35b)</h2>
-              <p className="font-display text-xl font-semibold text-slate-500">bonsai (qwen3.8-27b)</p>
               <p className="mt-4 text-slate-600 leading-relaxed">
-                Two Qwen models on European infrastructure. sensei runs Qwen4 35B
-                (Mixture-of-Experts, 262k context) for heavier work; bonsai runs
-                Qwen3.8 27B (64k context) for fast, cheap throughput. Slower than
-                Claude or GPT-4, but unlimited tokens and a fraction of the price.
-                Ideal for batch processing, code review, document analysis, and
+                Qwen4 35B on European infrastructure — Mixture-of-Experts, 262k context,
+                Apache 2.0 licensed, so commercial use needs no extra permission.
+                Slower than Claude or GPT-4, but unlimited tokens and a fraction of the
+                price. Ideal for batch processing, code review, document analysis, and
                 anything where throughput matters more than latency.
+              </p>
+              <p className="mt-4 text-sm text-slate-500">
+                Coming soon: speech-to-text transcription (WhisperX), on the same EU infrastructure.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-4">
               {[
-                { label: "Context", value: "262k / 64k" },
+                { label: "Context", value: "262k" },
+                { label: "License", value: "Apache 2.0" },
                 { label: "Input", value: "Text" },
                 { label: "Output", value: "Text" },
                 { label: "Hosting", value: "EU only" },
