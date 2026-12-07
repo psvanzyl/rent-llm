@@ -19,6 +19,20 @@ import {
 
 export const dynamic = "force-dynamic";
 
+/** authlib clients may send client auth as HTTP Basic instead of form fields. */
+function basicAuthClient(req: Request): { id: string; secret: string } | null {
+  const h = req.headers.get("authorization");
+  if (!h || !h.toLowerCase().startsWith("basic ")) return null;
+  try {
+    const decoded = Buffer.from(h.slice(6).trim(), "base64").toString("utf8");
+    const i = decoded.indexOf(":");
+    if (i < 0) return null;
+    return { id: decoded.slice(0, i), secret: decoded.slice(i + 1) };
+  } catch {
+    return null;
+  }
+}
+
 function secretEquals(a: string, b: string): boolean {
   const ba = Buffer.from(a);
   const bb = Buffer.from(b);
@@ -40,8 +54,9 @@ export async function POST(req: Request) {
   }
 
   const grant = params.get("grant_type");
-  const clientId = params.get("client_id") || "";
-  const clientSecret = params.get("client_secret") || "";
+  const basic = basicAuthClient(req);
+  const clientId = basic?.id || params.get("client_id") || "";
+  const clientSecret = basic?.secret || params.get("client_secret") || "";
   const code = params.get("code") || "";
   const redirectUri = params.get("redirect_uri") || "";
 
